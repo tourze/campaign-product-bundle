@@ -27,7 +27,7 @@ use Tourze\SpecialOrderBundle\SpecialOrderBundle;
  * - product-core-bundle：商品系统
  * - special-order-bundle：特价订单系统
  */
-class CampaignProductBundle extends Bundle implements BundleDependencyInterface
+final class CampaignProductBundle extends Bundle implements BundleDependencyInterface
 {
     public static function getBundleDependencies(): array
     {

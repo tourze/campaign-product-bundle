@@ -10,6 +10,7 @@ use CampaignBundle\Entity\Reward;
 use CampaignBundle\Enum\AwardType;
 use CampaignBundle\Exception\InsufficientStockException;
 use Doctrine\ORM\EntityManagerInterface;
+use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Tourze\ProductCoreBundle\Entity\Sku;
@@ -34,7 +35,8 @@ use Tourze\StockManageBundle\Service\StockCalculator;
  *
  * @see \CampaignBundle\Enum\AwardType::SPU_QUALIFICATION
  */
-readonly class SpuRewardProcessor implements RewardProcessorInterface
+#[WithMonologChannel(channel: 'campaign_product')]
+final readonly class SpuRewardProcessor implements RewardProcessorInterface
 {
     public function __construct(
         private SpuService $spuService,

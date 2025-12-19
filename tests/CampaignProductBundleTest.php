@@ -5,23 +5,15 @@ declare(strict_types=1);
 namespace CampaignProductBundle\Tests;
 
 use CampaignProductBundle\CampaignProductBundle;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Tourze\PHPUnitSymfonyKernelTest\AbstractBundleTestCase;
 
 /**
- * @covers \CampaignProductBundle\CampaignProductBundle
+ * @internal
  */
-final class CampaignProductBundleTest extends TestCase
+#[CoversClass(CampaignProductBundle::class)]
+#[RunTestsInSeparateProcesses]
+final class CampaignProductBundleTest extends AbstractBundleTestCase
 {
-    public function testBundleCanBeInstantiated(): void
-    {
-        $bundle = new CampaignProductBundle();
-        $this->assertInstanceOf(CampaignProductBundle::class, $bundle);
-    }
-
-    public function testGetPath(): void
-    {
-        $bundle = new CampaignProductBundle();
-        $path = $bundle->getPath();
-        $this->assertStringContainsString('campaign-product-bundle', $path);
-    }
 }

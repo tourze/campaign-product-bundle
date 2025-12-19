@@ -5,25 +5,15 @@ declare(strict_types=1);
 namespace CampaignProductBundle\Tests\DependencyInjection;
 
 use CampaignProductBundle\DependencyInjection\CampaignProductExtension;
-use PHPUnit\Framework\TestCase;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+use PHPUnit\Framework\Attributes\CoversClass;
+use Tourze\PHPUnitSymfonyUnitTest\AbstractDependencyInjectionExtensionTestCase;
 
 /**
- * @covers \CampaignProductBundle\DependencyInjection\CampaignProductExtension
+ * CampaignProductExtension 测试
+ *
+ * @internal
  */
-final class CampaignProductExtensionTest extends TestCase
+#[CoversClass(CampaignProductExtension::class)]
+final class CampaignProductExtensionTest extends AbstractDependencyInjectionExtensionTestCase
 {
-    public function testLoad(): void
-    {
-        // Use reflection to verify method signature without actual loading
-        $reflection = new \ReflectionMethod(CampaignProductExtension::class, 'load');
-        $this->assertTrue($reflection->isPublic());
-        $this->assertSame('load', $reflection->getName());
-    }
-
-    public function testGetAlias(): void
-    {
-        $extension = new CampaignProductExtension();
-        $this->assertSame('campaign_product', $extension->getAlias());
-    }
 }
